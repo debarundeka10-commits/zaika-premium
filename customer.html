@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaika Premium | Customer Panel</title>
+  <style>
+    :root {
+      --brand: #e23744;
+      --brand-dark: #9b1826;
+      --ink: #171717;
+      --muted: #71717a;
+      --line: #eceff3;
+      --panel: #ffffff;
+      --page: #f7f7f9;
+      --soft-red: #fff1f2;
+      --green: #087f5b;
+      --green-soft: #e6f6ef;
+      --amber: #b45309;
+      --amber-soft: #fff7e6;
+      --blue: #1d4ed8;
+      --blue-soft: #edf4ff;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 18px 48px rgba(17, 24, 39, 0.12);
+      --radius: 8px;
+      --bottom-nav-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(320px, 480px) 1fr;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(226, 55, 68, 0.14), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #fff7f7 48%, #f7f7f9 100%);
+    }
+
+    .auth-card {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(22px, 5vw, 58px);
+      background: rgba(255, 255, 255, 0.94);
+      border-right: 1px solid rgba(226, 55, 68, 0.09);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--brand);
+      border-radius: var(--radius);
+      font-weight: 950;
+      box-shadow: 0 14px 28px rgba(226, 55, 68, 0.28);
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-name strong {
+      line-height: 1;
+      font-size: 1.25rem;
+    }
+
+    .brand-name span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .auth-copy h1 {
+      max-width: 430px;
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .auth-copy p {
+      max-width: 430px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .auth-toggle {
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      background: #f1f2f4;
+    }
+
+    .auth-toggle button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 6px;
+      color: #52525b;
+      background: transparent;
+      font-weight: 900;
+    }
+
+    .auth-toggle button.active {
+      color: var(--brand);
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+    }
+
+    .form-panel {
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: #3f3f46;
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #e5e7eb;
+      border-radius: var(--radius);
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+      padding: 12px 14px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: rgba(226, 55, 68, 0.72);
+      box-shadow: 0 0 0 4px rgba(226, 55, 68, 0.12);
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .danger-btn,
+    .ghost-btn,
+    .icon-btn {
+      min-height: 42px;
+      border: 0;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 900;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .primary-btn {
+      min-height: 50px;
+      padding: 0 18px;
+      color: #ffffff;
+      background: var(--brand);
+      box-shadow: 0 14px 26px rgba(226, 55, 68, 0.25);
+    }
+
+    .secondary-btn {
+      padding: 0 14px;
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .danger-btn {
+      padding: 0 14px;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .ghost-btn {
+      padding: 0 14px;
+      color: #52525b;
+      background: #f3f4f6;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      color: #52525b;
+      background: #f5f5f5;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .danger-btn:hover,
+    .ghost-btn:hover,
+    .icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .auth-message,
+    .toast {
+      min-height: 22px;
+      color: var(--danger);
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    .motion-stage {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      background:
+        linear-gradient(120deg, rgba(23, 23, 23, 0.34), rgba(226, 55, 68, 0.75)),
+        url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=85") center / cover;
+    }
+
+    .motion-stage::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 46%;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.62));
+    }
+
+    .motion-content {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 380px);
+      align-items: end;
+      gap: 28px;
+      padding: clamp(28px, 5vw, 64px);
+    }
+
+    .motion-copy {
+      max-width: 690px;
+      padding-bottom: 34px;
+    }
+
+    .motion-copy h2 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .motion-copy p {
+      max-width: 540px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.6;
+    }
+
+    .phone-preview {
+      height: min(76vh, 680px);
+      min-height: 530px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(10px);
+    }
+
+    .reel {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      animation: verticalReel 24s linear infinite;
+    }
+
+    .reel-card {
+      min-height: 176px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #111827 center / cover;
+      position: relative;
+    }
+
+    .reel-card::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 11px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.42);
+      font-weight: 950;
+      backdrop-filter: blur(8px);
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      padding-bottom: calc(var(--bottom-nav-height) + 16px);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px clamp(14px, 4vw, 28px);
+      background: rgba(247, 247, 249, 0.92);
+      border-bottom: 1px solid rgba(236, 239, 243, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .location-chip {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .location-chip svg {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 auto;
+      color: var(--brand);
+    }
+
+    .location-chip strong,
+    .location-chip span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .location-chip strong {
+      font-size: 0.98rem;
+    }
+
+    .location-chip span {
+      max-width: min(56vw, 520px);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .cart-pill {
+      min-width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ffffff;
+      background: var(--brand);
+      box-shadow: 0 14px 26px rgba(226, 55, 68, 0.24);
+      font-weight: 950;
+    }
+
+    .page {
+      display: none;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 16px clamp(14px, 4vw, 28px) 0;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .customer-hero {
+      min-height: 318px;
+      display: grid;
+      align-content: end;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+      padding: clamp(20px, 5vw, 34px);
+      color: #ffffff;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(115deg, rgba(146, 22, 34, 0.95), rgba(226, 55, 68, 0.76), rgba(23, 23, 23, 0.2)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85") center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .customer-hero::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      top: -60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .customer-hero h1 {
+      position: relative;
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 4.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .customer-hero p {
+      position: relative;
+      max-width: 620px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.55;
+    }
+
+    .search-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      max-width: 650px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: var(--radius);
+      outline: none;
+      padding: 12px 14px 12px 42px;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12);
+    }
+
+    .search-box svg {
+      width: 18px;
+      height: 18px;
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a1a1aa;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 12px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 4vw, 1.8rem);
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .notification-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(260px, 1fr);
+      gap: 12px;
+      overflow-x: auto;
+      margin-top: 16px;
+      padding-bottom: 4px;
+    }
+
+    .notice-card {
+      min-height: 92px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      padding: 14px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      background: #171717;
+    }
+
+    .notice-card strong {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+    }
+
+    .notice-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .restaurant-card,
+    .menu-card,
+    .panel,
+    .order-card,
+    .profile-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.05);
+    }
+
+    .restaurant-card {
+      overflow: hidden;
+      text-align: left;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .restaurant-card.active {
+      border-color: rgba(226, 55, 68, 0.8);
+      box-shadow: 0 14px 34px rgba(226, 55, 68, 0.14);
+    }
+
+    .restaurant-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .restaurant-info {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .restaurant-info strong {
+      font-size: 1.02rem;
+      line-height: 1.25;
+    }
+
+    .restaurant-info span,
+    .muted {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-size: 0.76rem;
+      font-weight: 950;
+    }
+
+    .tag.red {
+      color: var(--brand);
+      background: var(--soft-red);
+    }
+
+    .tag.dark {
+      color: #ffffff;
+      background: #171717;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .menu-card {
+      min-height: 178px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 148px;
+      overflow: hidden;
+    }
+
+    .menu-copy {
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .menu-copy h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    .menu-copy p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.88rem;
+    }
+
+    .menu-price {
+      font-size: 1.05rem;
+      font-weight: 950;
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 178px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .empty-state {
+      padding: 26px 16px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      z-index: 18;
+      width: min(520px, calc(100% - 24px));
+      min-height: var(--bottom-nav-height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 7px;
+      border: 1px solid rgba(236, 239, 243, 0.92);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 45px rgba(17, 24, 39, 0.16);
+      backdrop-filter: blur(18px);
+      transform: translateX(-50%);
+    }
+
+    .tab-btn {
+      border: 0;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      color: #71717a;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .tab-btn.active {
+      color: var(--brand);
+      background: var(--soft-red);
+    }
+
+    .cart-layout,
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel,
+    .profile-card {
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .cart-list,
+    .order-list {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .cart-item img {
+      width: 74px;
+      height: 68px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .cart-item strong,
+    .order-card strong {
+      line-height: 1.3;
+    }
+
+    .qty-control {
+      display: inline-grid;
+      grid-template-columns: 34px 38px 34px;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .qty-control button {
+      height: 34px;
+      border: 0;
+      background: #f5f5f5;
+      font-weight: 950;
+    }
+
+    .qty-control span {
+      text-align: center;
+      font-weight: 950;
+    }
+
+    .checkout-summary {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #3f3f46;
+    }
+
+    .summary-row.total {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 950;
+    }
+
+    .cod-card {
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border-radius: var(--radius);
+      color: var(--brand-dark);
+      background: var(--soft-red);
+      font-weight: 850;
+    }
+
+    .cod-card span {
+      color: #7f1d1d;
+      font-weight: 650;
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .order-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 14px;
+      color: #52525b;
+      background: #ffffff;
+      font-weight: 900;
+    }
+
+    .filter-btn.active {
+      color: #ffffff;
+      border-color: var(--brand);
+      background: var(--brand);
+    }
+
+    .order-card {
+      display: grid;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .order-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status.good {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .status.waiting {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .status.info {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .status.bad {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .step {
+      min-height: 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .step.done {
+      background: var(--brand);
+    }
+
+    .delivery-box,
+    .review-box {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: #fafafa;
+      border: 1px solid var(--line);
+    }
+
+    .review-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-form textarea {
+      min-height: 86px;
+    }
+
+    .profile-card {
+      padding: 16px;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+
+    .profile-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .profile-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .profile-stat {
+      min-height: 104px;
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .profile-stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .profile-stat strong {
+      font-size: 1.35rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 98px;
+      z-index: 26;
+      max-width: min(420px, calc(100vw - 36px));
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      color: #ffffff;
+      background: #171717;
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes verticalReel {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-45%);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .restaurant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .menu-grid,
+      .cart-layout,
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .auth-screen {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-card {
+        min-height: auto;
+      }
+
+      .motion-stage {
+        min-height: 460px;
+      }
+
+      .motion-content {
+        min-height: 460px;
+        grid-template-columns: 1fr;
+      }
+
+      .phone-preview {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .form-grid,
+      .restaurant-grid,
+      .profile-stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app-header {
+        padding: 12px 14px;
+      }
+
+      .customer-hero {
+        min-height: 330px;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .menu-card {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card img {
+        height: 190px;
+        min-height: 190px;
+        order: -1;
+      }
+
+      .cart-item {
+        grid-template-columns: 64px 1fr;
+      }
+
+      .cart-item img {
+        width: 64px;
+        height: 62px;
+      }
+
+      .cart-item .qty-control {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .order-top {
+        flex-direction: column;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .auth-copy h1,
+      .customer-hero h1 {
+        font-size: clamp(2rem, 12vw, 3.35rem);
+      }
+
+      .bottom-nav {
+        bottom: 8px;
+        width: calc(100% - 16px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-row">
+        <div class="brand-mark">ZP</div>
+        <div class="brand-name">
+          <strong>Zaika Premium</strong>
+          <span>Customer app</span>
+        </div>
+      </div>
+
+      <div class="auth-copy">
+        <h1>Cravings, delivered premium.</h1>
+        <p>Browse approved restaurants, add dishes to cart, place Cash on Delivery orders, and track every live status from pickup to your door.</p>
+      </div>
+
+      <div class="auth-toggle" role="tablist" aria-label="Customer authentication">
+        <button id="showLoginBtn" class="active" type="button">Login</button>
+        <button id="showSignupBtn" type="button">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="form-panel">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        </div>
+        <button class="primary-btn" type="submit">Login and Order</button>
+      </form>
+
+      <form id="signupForm" class="form-panel hidden">
+        <div class="field">
+          <label for="signupName">Full name</label>
+          <input id="signupName" type="text" autocomplete="name" placeholder="Your name" required />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="signupPhone">Phone</label>
+            <input id="signupPhone" type="tel" autocomplete="tel" placeholder="9876543210" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="signupAddress">Delivery address</label>
+          <textarea id="signupAddress" autocomplete="street-address" placeholder="House, street, city" required></textarea>
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create password" minlength="6" required />
+        </div>
+        <button class="primary-btn" type="submit">Create Customer Account</button>
+      </form>
+
+      <div id="authMessage" class="auth-message" role="status"></div>
+    </section>
+
+    <section class="motion-stage" aria-label="Food delivery animation">
+      <div class="motion-content">
+        <div class="motion-copy">
+          <h2>Find biryani, rolls, pizza, and midnight dessert in one swipe.</h2>
+          <p>A Zomato-inspired food feed with quick carts, COD checkout, live delivery status, and reorder shortcuts.</p>
+        </div>
+        <div class="phone-preview" aria-hidden="true">
+          <div class="reel">
+            <div class="reel-card" data-label="Biryani bowl live" style="background-image:url('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=80')"></div>
+            <div class="reel-card" data-label="Pizza from partner kitchen" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80')"></div>
+            <div class="reel-card" data-label="Street-style chaat" style="background-image:url('https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80')"></div>
+            <div class="reel-card" data-label="Dessert after dinner" style="background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80')"></div>
+            <div class="reel-card" data-label="Biryani bowl live" style="background-image:url('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=80')"></div>
+            <div class="reel-card" data-label="Pizza from partner kitchen" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appShell" class="app-shell hidden">
+    <header class="app-header">
+      <div class="location-chip">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+        <div>
+          <strong id="headerName">Zaika Premium</strong>
+          <span id="headerAddress">Set your delivery address</span>
+        </div>
+      </div>
+      <button id="headerCartBtn" class="cart-pill" type="button" aria-label="Open cart">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12L6 3H3"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <section id="homePage" class="page active">
+      <article class="customer-hero">
+        <h1 id="heroGreeting">What are you craving today?</h1>
+        <p>Only approved restaurants appear here. Choose a partner, add hosted-image menu items, and checkout with Cash on Delivery.</p>
+        <div class="search-row">
+          <label class="search-box" for="foodSearch">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.35-4.35"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input id="foodSearch" type="search" placeholder="Search restaurant, cuisine, or dish" />
+          </label>
+          <button id="clearRestaurantBtn" class="ghost-btn" type="button">All Restaurants</button>
+        </div>
+      </article>
+
+      <div id="notificationStrip" class="notification-strip"></div>
+
+      <div class="section-title">
+        <div>
+          <h2>Approved Restaurants</h2>
+          <p>Tap a restaurant to view its live menu.</p>
+        </div>
+      </div>
+      <div id="restaurantGrid" class="restaurant-grid"></div>
+
+      <div class="section-title">
+        <div>
+          <h2 id="menuTitle">Menu</h2>
+          <p id="menuSubtitle">Select a restaurant to start adding dishes.</p>
+        </div>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section id="ordersPage" class="page">
+      <div class="section-title">
+        <div>
+          <h2>Your Orders</h2>
+          <p>Track live status, delivery partner details, and reorder your favorites.</p>
+        </div>
+      </div>
+      <div class="order-filter">
+        <button class="filter-btn active" type="button" data-order-filter="active">Active</button>
+        <button class="filter-btn" type="button" data-order-filter="history">History</button>
+      </div>
+      <div id="ordersList" class="order-list"></div>
+    </section>
+
+    <section id="cartPage" class="page">
+      <div class="section-title">
+        <div>
+          <h2>Your Cart</h2>
+          <p>Cash on Delivery only. One restaurant per checkout.</p>
+        </div>
+      </div>
+      <div class="cart-layout">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Items</h2>
+              <p id="cartRestaurantLabel">No restaurant selected.</p>
+            </div>
+          </div>
+          <div id="cartList" class="cart-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Checkout</h2>
+              <p>Confirm address and phone before placing order.</p>
+            </div>
+          </div>
+          <form id="checkoutForm" class="checkout-summary">
+            <div class="field">
+              <label for="checkoutAddress">Delivery address</label>
+              <textarea id="checkoutAddress" required></textarea>
+            </div>
+            <div class="field">
+              <label for="checkoutPhone">Phone</label>
+              <input id="checkoutPhone" type="tel" required />
+            </div>
+            <div class="cod-card">
+              Payment: Cash on Delivery
+              <span>No online payment, wallet, card, UPI, or storage upload is used in this customer panel.</span>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="cartSubtotal">INR 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery fee</span>
+              <strong id="deliveryFee">INR 0</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong id="cartTotal">INR 0</strong>
+            </div>
+            <button id="placeOrderBtn" class="primary-btn" type="submit">Place COD Order</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="profilePage" class="page">
+      <div class="section-title">
+        <div>
+          <h2>Profile</h2>
+          <p>Update the customer profile stored in /customers/{uid}.</p>
+        </div>
+      </div>
+      <div class="profile-stat-grid">
+        <article class="profile-stat">
+          <span>Total Orders</span>
+          <strong id="profileOrders">0</strong>
+        </article>
+        <article class="profile-stat">
+          <span>Delivered</span>
+          <strong id="profileDelivered">0</strong>
+        </article>
+        <article class="profile-stat">
+          <span>COD Spent</span>
+          <strong id="profileSpent">INR 0</strong>
+        </article>
+      </div>
+      <div class="profile-layout">
+        <section class="profile-card">
+          <h2>Your Details</h2>
+          <form id="profileForm" class="profile-form">
+            <div class="field">
+              <label for="profileName">Name</label>
+              <input id="profileName" type="text" required />
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="profilePhone">Phone</label>
+                <input id="profilePhone" type="tel" required />
+              </div>
+              <div class="field">
+                <label for="profileEmail">Email</label>
+                <input id="profileEmail" type="email" disabled />
+              </div>
+            </div>
+            <div class="field">
+              <label for="profileAddress">Address</label>
+              <textarea id="profileAddress" required></textarea>
+            </div>
+            <button class="primary-btn" type="submit">Save Profile</button>
+          </form>
+        </section>
+        <section class="profile-card">
+          <h2>Account</h2>
+          <p class="muted">This panel uses Firebase Email and Password Authentication. Customer data is stored only under your `/customers/{uid}` node.</p>
+          <button id="signOutBtn" class="danger-btn" type="button">Sign Out</button>
+        </section>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Customer navigation">
+      <button class="tab-btn active" type="button" data-tab="home">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+        Home
+      </button>
+      <button class="tab-btn" type="button" data-tab="orders">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l1 20-7-3-7 3 1-20Z"></path><path d="M9 7h6"></path><path d="M9 11h6"></path></svg>
+        Orders
+      </button>
+      <button class="tab-btn" type="button" data-tab="cart">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12L6 3H3"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+        Cart
+      </button>
+      <button class="tab-btn" type="button" data-tab="profile">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 1 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        Profile
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      createUserWithEmailAndPassword,
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      equalTo,
+      get,
+      getDatabase,
+      onValue,
+      orderByChild,
+      push,
+      query,
+      ref,
+      serverTimestamp,
+      set,
+      update
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyCLakeHqoTmay7ps0vq7mHhDWfijJR17SA",
+  authDomain: "new-zaika-4210.firebaseapp.com",
+  databaseURL: "https://new-zaika-4210-default-rtdb.firebaseio.com",
+  projectId: "new-zaika-4210",
+  storageBucket: "new-zaika-4210.firebasestorage.app",
+  messagingSenderId: "1044800298395",
+  appId: "1:1044800298395:web:1aa9d0c3c9eb058592553e",
+  measurementId: "G-D9W9JW1TW8"
+};
+
+    const fallbackFoodImage = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=650&q=80";
+    const fallbackRestaurantImages = [
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80"
+    ];
+
+    const progressStatuses = [
+      "PLACED",
+      "ACCEPTED",
+      "PREPARING",
+      "READY_FOR_PICKUP",
+      "PICKED_UP",
+      "DELIVERED"
+    ];
+
+    const state = {
+      user: null,
+      profile: {},
+      restaurants: {},
+      menus: {},
+      orders: {},
+      deliveryPartners: {},
+      reviews: {},
+      notifications: {},
+      cart: [],
+      selectedRestaurantId: "",
+      activeTab: "home",
+      orderFilter: "active",
+      searchTerm: ""
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const appShell = $("#appShell");
+    const authScreen = $("#authScreen");
+    const authMessage = $("#authMessage");
+    const toast = $("#toast");
+
+    let app;
+    let auth;
+    let db;
+    let subscriptions = [];
+    let isCreatingCustomer = false;
+
+    const moneyFormatter = new Intl.NumberFormat("en-IN", {
+      maximumFractionDigits: 0
+    });
+
+    function hasFirebaseConfig() {
+      return Object.values(firebaseConfig).every((value) => {
+        const text = String(value || "");
+        return text && !text.includes("YOUR_");
+      });
+    }
+
+    function initFirebase() {
+      if (!hasFirebaseConfig()) {
+        authMessage.textContent = "Add your Firebase project config inside customer.html before using this panel.";
+        return false;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getDatabase(app);
+        onAuthStateChanged(auth, async (user) => {
+          if (isCreatingCustomer) return;
+          if (user) {
+            await handleAuthUser(user);
+          } else {
+            closeApp();
+          }
+        });
+        return true;
+      } catch (error) {
+        authMessage.textContent = readableError(error);
+        return false;
+      }
+    }
+
+    function readableError(error) {
+      const code = error && error.code ? error.code.replace("auth/", "").replaceAll("-", " ") : "";
+      if (code) return code.charAt(0).toUpperCase() + code.slice(1);
+      return error && error.message ? error.message : "Something went wrong.";
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function money(value) {
+      return `INR ${moneyFormatter.format(Number(value || 0))}`;
+    }
+
+    function formatDate(value) {
+      if (!value) return "Not available";
+      const date = typeof value === "number" ? new Date(value) : new Date(String(value));
+      if (Number.isNaN(date.getTime())) return "Not available";
+      return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function listFrom(object) {
+      return Object.entries(object || {}).map(([id, value]) => ({ id, ...(value || {}) }));
+    }
+
+    function cartStorageKey() {
+      return `zaikaPremiumCustomerCart_${state.user?.uid || "guest"}`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function customerOrders() {
+      return listFrom(state.orders)
+        .filter((order) => order.customerUid === state.user?.uid)
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    }
+
+    function approvedRestaurants() {
+      return listFrom(state.restaurants)
+        .filter((restaurant) => restaurant.approved === true)
+        .filter((restaurant) => {
+          if (!state.searchTerm) return true;
+          const haystack = [
+            restaurant.name,
+            restaurant.cuisine,
+            restaurant.address,
+            restaurant.contact,
+            restaurant.email
+          ].join(" ").toLowerCase();
+          return haystack.includes(state.searchTerm);
+        });
+    }
+
+    function menuItemsForRestaurant(restaurantId) {
+      return listFrom(state.menus[restaurantId] || {})
+        .filter((item) => item.available !== false)
+        .filter((item) => {
+          if (!state.searchTerm) return true;
+          const haystack = [item.name, item.description].join(" ").toLowerCase();
+          return haystack.includes(state.searchTerm);
+        });
+    }
+
+    function getRestaurantName(id) {
+      return state.restaurants[id]?.name || "Restaurant";
+    }
+
+    function restaurantImage(restaurant, index) {
+      return restaurant.coverUrl || restaurant.imageUrl || fallbackRestaurantImages[index % fallbackRestaurantImages.length];
+    }
+
+    function deliveryFee() {
+      return state.cart.length ? 25 : 0;
+    }
+
+    function cartSubtotal() {
+      return state.cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1), 0);
+    }
+
+    function cartTotal() {
+      return cartSubtotal() + deliveryFee();
+    }
+
+    function cartRestaurantId() {
+      return state.cart[0]?.restaurantId || "";
+    }
+
+    function cartCount() {
+      return state.cart.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+    }
+
+    function orderItemsSummary(order) {
+      const rawItems = order.items || [];
+      const items = Array.isArray(rawItems) ? rawItems : Object.values(rawItems);
+      if (!items.length) return "No items listed";
+      return items.map((item) => {
+        const qty = item.quantity || item.qty || 1;
+        const name = item.name || item.itemName || "Item";
+        return `${qty} x ${name}`;
+      }).join(", ");
+    }
+
+    function statusLabel(status) {
+      const value = String(status || "PLACED");
+      if (value === "DELIVERED") return `<span class="status good">${escapeHtml(value)}</span>`;
+      if (value === "CANCELLED") return `<span class="status bad">${escapeHtml(value)}</span>`;
+      if (value === "READY_FOR_PICKUP" || value === "PICKED_UP" || value === "OUT_FOR_DELIVERY") {
+        return `<span class="status info">${escapeHtml(value)}</span>`;
+      }
+      return `<span class="status waiting">${escapeHtml(value)}</span>`;
+    }
+
+    function orderProgressIndex(status) {
+      if (status === "OUT_FOR_DELIVERY") return progressStatuses.indexOf("PICKED_UP");
+      const index = progressStatuses.indexOf(status || "PLACED");
+      return index < 0 ? 0 : index;
+    }
+
+    function getRestaurantRating(restaurantId) {
+      const reviews = listFrom(state.reviews[restaurantId] || {});
+      if (!reviews.length) return "New";
+      const average = reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviews.length;
+      return `${average.toFixed(1)}/5 (${reviews.length})`;
+    }
+
+    function findReviewForOrder(orderId) {
+      for (const reviewsByRestaurant of Object.values(state.reviews || {})) {
+        const found = listFrom(reviewsByRestaurant).find((review) => review.orderId === orderId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function isUrl(value) {
+      return /^https?:\/\//i.test(String(value || ""));
+    }
+
+    async function handleAuthUser(user) {
+      try {
+        const profileSnapshot = await get(ref(db, `customers/${user.uid}`));
+        if (!profileSnapshot.exists()) {
+          await signOut(auth);
+          authMessage.textContent = "This email is not registered as a customer. Please sign up in the customer panel.";
+          return;
+        }
+        state.user = user;
+        state.profile = profileSnapshot.val() || {};
+        loadCart();
+        openApp();
+        attachRealtimeListeners(user.uid);
+      } catch (error) {
+        authMessage.textContent = error.message || "Could not load customer profile.";
+      }
+    }
+
+    function openApp() {
+      authScreen.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      renderAll();
+    }
+
+    function closeApp() {
+      detachRealtimeListeners();
+      state.user = null;
+      state.profile = {};
+      state.restaurants = {};
+      state.menus = {};
+      state.orders = {};
+      state.deliveryPartners = {};
+      state.reviews = {};
+      state.notifications = {};
+      state.cart = [];
+      state.selectedRestaurantId = "";
+      appShell.classList.add("hidden");
+      authScreen.classList.remove("hidden");
+      renderAll();
+    }
+
+    function attachRealtimeListeners(uid) {
+      detachRealtimeListeners();
+      subscriptions = [
+        onValue(ref(db, `customers/${uid}`), (snapshot) => {
+          state.profile = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(ref(db, "restaurants"), (snapshot) => {
+          state.restaurants = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(ref(db, "menus"), (snapshot) => {
+          state.menus = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(query(ref(db, "orders"), orderByChild("customerUid"), equalTo(uid)), (snapshot) => {
+          state.orders = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(ref(db, "deliveryPartners"), (snapshot) => {
+          state.deliveryPartners = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(ref(db, "reviews"), (snapshot) => {
+          state.reviews = snapshot.val() || {};
+          renderAll();
+        }),
+        onValue(ref(db, "admin/notifications"), (snapshot) => {
+          state.notifications = snapshot.val() || {};
+          renderAll();
+        })
+      ];
+    }
+
+    function detachRealtimeListeners() {
+      subscriptions.forEach((unsubscribe) => unsubscribe());
+      subscriptions = [];
+    }
+
+    function loadCart() {
+      try {
+        state.cart = JSON.parse(localStorage.getItem(cartStorageKey()) || "[]");
+      } catch {
+        state.cart = [];
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem(cartStorageKey(), JSON.stringify(state.cart));
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderNotifications();
+      renderRestaurants();
+      renderMenu();
+      renderCart();
+      renderOrders();
+      renderProfile();
+      updateTabs();
+    }
+
+    function renderHeader() {
+      const name = state.profile.name || state.user?.displayName || "Zaika Premium";
+      $("#headerName").textContent = name;
+      $("#headerAddress").textContent = state.profile.address || "Set your delivery address";
+      $("#heroGreeting").textContent = name && name !== "Zaika Premium" ? `Hungry, ${name.split(" ")[0]}?` : "What are you craving today?";
+      $("#cartCount").textContent = cartCount();
+    }
+
+    function renderNotifications() {
+      const notifications = listFrom(state.notifications)
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+        .slice(0, 4);
+      $("#notificationStrip").innerHTML = notifications.length ? notifications.map((item) => `
+        <article class="notice-card">
+          <strong>Zaika notice</strong>
+          <p>${escapeHtml(item.message || "")}</p>
+        </article>
+      `).join("") : `
+        <article class="notice-card">
+          <strong>Cash on Delivery</strong>
+          <p>Zaika Premium customer checkout currently accepts COD only.</p>
+        </article>
+      `;
+    }
+
+    function renderRestaurants() {
+      const restaurants = approvedRestaurants();
+      $("#restaurantGrid").innerHTML = restaurants.length ? restaurants.map((restaurant, index) => `
+        <button class="restaurant-card ${state.selectedRestaurantId === restaurant.id ? "active" : ""}" type="button" data-action="select-restaurant" data-id="${escapeHtml(restaurant.id)}">
+          <img src="${escapeHtml(restaurantImage(restaurant, index))}" alt="${escapeHtml(restaurant.name || "Restaurant")}" loading="lazy" />
+          <span class="restaurant-info">
+            <strong>${escapeHtml(restaurant.name || "Restaurant")}</strong>
+            <span>${escapeHtml(restaurant.cuisine || "Cuisine not set")}</span>
+            <span>${escapeHtml(restaurant.address || "Address not set")}</span>
+            <span class="meta-row">
+              <span class="tag">${escapeHtml(getRestaurantRating(restaurant.id))}</span>
+              <span class="tag red">Approved</span>
+            </span>
+          </span>
+        </button>
+      `).join("") : '<div class="empty-state">No approved restaurants found yet.</div>';
+    }
+
+    function renderMenu() {
+      const selectedRestaurant = state.restaurants[state.selectedRestaurantId];
+      if (!state.selectedRestaurantId || !selectedRestaurant) {
+        $("#menuTitle").textContent = "Menu";
+        $("#menuSubtitle").textContent = "Select a restaurant to start adding dishes.";
+        $("#menuGrid").innerHTML = '<div class="empty-state">Choose an approved restaurant above to view its menu.</div>';
+        return;
+      }
+
+      const items = menuItemsForRestaurant(state.selectedRestaurantId);
+      $("#menuTitle").textContent = `${selectedRestaurant.name || "Restaurant"} Menu`;
+      $("#menuSubtitle").textContent = `${selectedRestaurant.cuisine || "Fresh food"} from an approved Zaika Premium partner.`;
+      $("#menuGrid").innerHTML = items.length ? items.map((item) => `
+        <article class="menu-card">
+          <div class="menu-copy">
+            <div>
+              <h3>${escapeHtml(item.name || "Menu item")}</h3>
+              <p>${escapeHtml(item.description || "Freshly prepared by the restaurant partner.")}</p>
+            </div>
+            <div class="meta-row">
+              <span class="menu-price">${money(item.price)}</span>
+              <button class="secondary-btn" type="button" data-action="add-cart" data-restaurant-id="${escapeHtml(state.selectedRestaurantId)}" data-item-id="${escapeHtml(item.id)}">Add</button>
+            </div>
+          </div>
+          <img src="${escapeHtml(item.imageUrl || fallbackFoodImage)}" alt="${escapeHtml(item.name || "Food item")}" loading="lazy" />
+        </article>
+      `).join("") : '<div class="empty-state">No available menu items for this restaurant.</div>';
+    }
+
+    function renderCart() {
+      $("#cartRestaurantLabel").textContent = cartRestaurantId() ? getRestaurantName(cartRestaurantId()) : "No restaurant selected.";
+      $("#cartList").innerHTML = state.cart.length ? state.cart.map((item, index) => `
+        <article class="cart-item">
+          <img src="${escapeHtml(item.imageUrl || fallbackFoodImage)}" alt="${escapeHtml(item.name)}" />
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <div class="muted">${escapeHtml(item.restaurantName || getRestaurantName(item.restaurantId))}</div>
+            <div class="muted">${money(item.price)} each</div>
+          </div>
+          <div class="qty-control" aria-label="Quantity controls">
+            <button type="button" data-action="dec-cart" data-index="${index}">-</button>
+            <span>${Number(item.quantity || 1)}</span>
+            <button type="button" data-action="inc-cart" data-index="${index}">+</button>
+          </div>
+        </article>
+      `).join("") : '<div class="empty-state">Your cart is empty. Add dishes from a restaurant menu.</div>';
+
+      $("#cartSubtotal").textContent = money(cartSubtotal());
+      $("#deliveryFee").textContent = money(deliveryFee());
+      $("#cartTotal").textContent = money(cartTotal());
+      $("#placeOrderBtn").disabled = !state.cart.length;
+
+      const addressInput = $("#checkoutAddress");
+      const phoneInput = $("#checkoutPhone");
+      if (!addressInput.matches(":focus")) addressInput.value = state.profile.address || "";
+      if (!phoneInput.matches(":focus")) phoneInput.value = state.profile.phone || "";
+    }
+
+    function renderOrders() {
+      const orders = customerOrders().filter((order) => {
+        const done = ["DELIVERED", "CANCELLED"].includes(order.status);
+        return state.orderFilter === "history" ? done : !done;
+      });
+
+      $("#ordersList").innerHTML = orders.length ? orders.map((order) => orderCard(order)).join("") : `<div class="empty-state">No ${state.orderFilter} orders found.</div>`;
+    }
+
+    function orderCard(order) {
+      const delivery = state.deliveryPartners[order.deliveryUid] || {};
+      const progress = orderProgressIndex(order.status);
+      const review = findReviewForOrder(order.id);
+      const hasDelivery = order.deliveryUid && Object.keys(delivery).length;
+      const locationLink = order.locationLink || "";
+      const timeline = progressStatuses.map((status, index) => `<span class="step ${index <= progress && order.status !== "CANCELLED" ? "done" : ""}" title="${status}"></span>`).join("");
+
+      return `
+        <article class="order-card">
+          <div class="order-top">
+            <div>
+              <strong>#${escapeHtml(order.id.slice(-8))} from ${escapeHtml(getRestaurantName(order.restaurantId))}</strong>
+              <div class="muted">${formatDate(order.createdAt)} | ${escapeHtml(orderItemsSummary(order))}</div>
+            </div>
+            <div>${statusLabel(order.status)}</div>
+          </div>
+          <div class="timeline" aria-label="Order progress">${timeline}</div>
+          <div class="summary-row">
+            <span>COD total</span>
+            <strong>${money(order.totalAmount)}</strong>
+          </div>
+          ${hasDelivery ? `
+            <div class="delivery-box">
+              <strong>Delivery boy assigned</strong>
+              <span class="muted">${escapeHtml(delivery.name || "Delivery partner")} | ${escapeHtml(delivery.phone || "Phone not shared")} | ${escapeHtml(delivery.vehicle || "Vehicle not shared")}</span>
+              ${locationLink ? (isUrl(locationLink) ? `<a class="tag dark" href="${escapeHtml(locationLink)}" target="_blank" rel="noopener">Open location link</a>` : `<span class="tag dark">${escapeHtml(locationLink)}</span>`) : '<span class="muted">Location link not shared yet.</span>'}
+            </div>
+          ` : '<div class="delivery-box"><strong>Delivery assignment pending</strong><span class="muted">Delivery boy info appears here after the admin or restaurant assigns one.</span></div>'}
+          <div class="meta-row">
+            <button class="secondary-btn" type="button" data-action="reorder" data-order-id="${escapeHtml(order.id)}">Reorder</button>
+            ${order.status === "DELIVERED" && !review ? `<button class="ghost-btn" type="button" data-action="toggle-review" data-order-id="${escapeHtml(order.id)}">Rate Order</button>` : ""}
+            ${review ? `<span class="tag">${escapeHtml(review.rating)}/5 reviewed</span>` : ""}
+          </div>
+          ${order.status === "DELIVERED" && !review ? `
+            <form class="review-form hidden" data-review-form="${escapeHtml(order.id)}">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="rating-${escapeHtml(order.id)}">Rating</label>
+                  <select id="rating-${escapeHtml(order.id)}" name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Okay</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Bad</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="comment-${escapeHtml(order.id)}">Review</label>
+                <textarea id="comment-${escapeHtml(order.id)}" name="comment" placeholder="Share your food and delivery experience." required></textarea>
+              </div>
+              <button class="primary-btn" type="submit" data-action="submit-review" data-order-id="${escapeHtml(order.id)}">Submit Review</button>
+            </form>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    function renderProfile() {
+      const orders = customerOrders();
+      const delivered = orders.filter((order) => order.status === "DELIVERED");
+      const spent = delivered.reduce((sum, order) => sum + Number(order.totalAmount || 0), 0);
+      $("#profileOrders").textContent = orders.length;
+      $("#profileDelivered").textContent = delivered.length;
+      $("#profileSpent").textContent = money(spent);
+
+      const fields = {
+        profileName: state.profile.name || "",
+        profileEmail: state.profile.email || state.user?.email || "",
+        profilePhone: state.profile.phone || "",
+        profileAddress: state.profile.address || ""
+      };
+
+      Object.entries(fields).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (input && !input.matches(":focus")) input.value = value;
+      });
+    }
+
+    function updateTabs() {
+      document.querySelectorAll(".page").forEach((page) => {
+        page.classList.toggle("active", page.id === `${state.activeTab}Page`);
+      });
+      document.querySelectorAll(".tab-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.tab === state.activeTab);
+      });
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.orderFilter === state.orderFilter);
+      });
+    }
+
+    function activateTab(tab) {
+      state.activeTab = tab;
+      updateTabs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addToCart(restaurantId, itemId) {
+      const restaurant = state.restaurants[restaurantId];
+      const item = state.menus[restaurantId]?.[itemId];
+      if (!restaurant || !item) {
+        showToast("Menu item is no longer available.");
+        return;
+      }
+
+      if (state.cart.length && cartRestaurantId() !== restaurantId) {
+        const shouldReplace = window.confirm("Your cart has items from another restaurant. Replace cart with this restaurant?");
+        if (!shouldReplace) return;
+        state.cart = [];
+      }
+
+      const existing = state.cart.find((cartItem) => cartItem.itemId === itemId);
+      if (existing) {
+        existing.quantity = Number(existing.quantity || 1) + 1;
+      } else {
+        state.cart.push({
+          restaurantId,
+          itemId,
+          name: item.name || "Menu item",
+          description: item.description || "",
+          price: Number(item.price || 0),
+          imageUrl: item.imageUrl || fallbackFoodImage,
+          quantity: 1,
+          restaurantName: restaurant.name || "Restaurant"
+        });
+      }
+      saveCart();
+      showToast("Added to cart.");
+    }
+
+    function updateCartQuantity(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.quantity = Number(item.quantity || 1) + delta;
+      if (item.quantity <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    async function placeOrder(event) {
+      event.preventDefault();
+      if (!state.cart.length || !state.user) return;
+      const restaurantId = cartRestaurantId();
+      const address = $("#checkoutAddress").value.trim();
+      const phone = $("#checkoutPhone").value.trim();
+      if (!address || !phone) {
+        showToast("Address and phone are required.");
+        return;
+      }
+
+      const orderRef = push(ref(db, "orders"));
+      const order = {
+        customerUid: state.user.uid,
+        restaurantId,
+        deliveryUid: "",
+        items: state.cart.map((item) => ({
+          itemId: item.itemId,
+          name: item.name,
+          description: item.description || "",
+          price: Number(item.price || 0),
+          quantity: Number(item.quantity || 1),
+          imageUrl: item.imageUrl || fallbackFoodImage
+        })),
+        totalAmount: cartTotal(),
+        address,
+        phone,
+        status: "PLACED",
+        locationLink: "",
+        paymentMethod: "CASH_ON_DELIVERY",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      await set(orderRef, order);
+      await update(ref(db, `customers/${state.user.uid}`), {
+        address,
+        phone,
+        updatedAt: serverTimestamp()
+      });
+      state.cart = [];
+      saveCart();
+      activateTab("orders");
+      showToast("COD order placed.");
+    }
+
+    async function saveProfile(event) {
+      event.preventDefault();
+      if (!state.user) return;
+      await update(ref(db, `customers/${state.user.uid}`), {
+        name: $("#profileName").value.trim(),
+        phone: $("#profilePhone").value.trim(),
+        address: $("#profileAddress").value.trim(),
+        email: state.user.email || $("#profileEmail").value.trim(),
+        updatedAt: serverTimestamp()
+      });
+      showToast("Profile updated.");
+    }
+
+    function reorder(orderId) {
+      const order = state.orders[orderId];
+      if (!order) return;
+      if (!state.restaurants[order.restaurantId]?.approved) {
+        showToast("This restaurant is not available right now.");
+        return;
+      }
+      const rawItems = Array.isArray(order.items) ? order.items : Object.values(order.items || {});
+      state.cart = rawItems.map((item) => ({
+        restaurantId: order.restaurantId,
+        itemId: item.itemId || "",
+        name: item.name || "Menu item",
+        description: item.description || "",
+        price: Number(item.price || 0),
+        imageUrl: item.imageUrl || fallbackFoodImage,
+        quantity: Number(item.quantity || 1),
+        restaurantName: getRestaurantName(order.restaurantId)
+      }));
+      state.selectedRestaurantId = order.restaurantId;
+      saveCart();
+      activateTab("cart");
+      showToast("Order added back to cart.");
+    }
+
+    async function submitReview(form) {
+      const orderId = form.dataset.reviewForm;
+      const order = state.orders[orderId];
+      if (!order || !state.user) return;
+      const data = new FormData(form);
+      const reviewRef = push(ref(db, `reviews/${order.restaurantId}`));
+      const review = {
+        customerUid: state.user.uid,
+        customerName: state.profile.name || "Customer",
+        orderId,
+        rating: Number(data.get("rating") || 5),
+        comment: String(data.get("comment") || "").trim(),
+        createdAt: serverTimestamp()
+      };
+      await set(reviewRef, review);
+      await update(ref(db, `orders/${orderId}/review`), {
+        rating: review.rating,
+        comment: review.comment,
+        createdAt: serverTimestamp()
+      });
+      form.reset();
+      showToast("Review submitted.");
+    }
+
+    function switchAuthMode(mode) {
+      const loginMode = mode === "login";
+      $("#loginForm").classList.toggle("hidden", !loginMode);
+      $("#signupForm").classList.toggle("hidden", loginMode);
+      $("#showLoginBtn").classList.toggle("active", loginMode);
+      $("#showSignupBtn").classList.toggle("active", !loginMode);
+      authMessage.textContent = "";
+    }
+
+    $("#showLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+    $("#showSignupBtn").addEventListener("click", () => switchAuthMode("signup"));
+
+    $("#loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authMessage.textContent = "";
+      if (!auth) {
+        authMessage.textContent = "Firebase is not configured yet.";
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim(), $("#loginPassword").value);
+      } catch (error) {
+        authMessage.textContent = readableError(error);
+      }
+    });
+
+    $("#signupForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authMessage.textContent = "";
+      if (!auth || !db) {
+        authMessage.textContent = "Firebase is not configured yet.";
+        return;
+      }
+
+      const name = $("#signupName").value.trim();
+      const email = $("#signupEmail").value.trim();
+      const phone = $("#signupPhone").value.trim();
+      const address = $("#signupAddress").value.trim();
+      const password = $("#signupPassword").value;
+
+      try {
+        isCreatingCustomer = true;
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName: name });
+        await set(ref(db, `customers/${credential.user.uid}`), {
+          name,
+          email,
+          phone,
+          address,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        isCreatingCustomer = false;
+        await handleAuthUser(credential.user);
+      } catch (error) {
+        isCreatingCustomer = false;
+        authMessage.textContent = readableError(error);
+      }
+    });
+
+    document.addEventListener("click", async (event) => {
+      const target = event.target.closest("[data-action], [data-tab], [data-order-filter]");
+      if (!target) return;
+
+      if (target.dataset.tab) {
+        activateTab(target.dataset.tab);
+        return;
+      }
+
+      if (target.dataset.orderFilter) {
+        state.orderFilter = target.dataset.orderFilter;
+        renderOrders();
+        updateTabs();
+        return;
+      }
+
+      const action = target.dataset.action;
+      if (action === "select-restaurant") {
+        state.selectedRestaurantId = target.dataset.id;
+        renderAll();
+        document.getElementById("menuTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (action === "add-cart") addToCart(target.dataset.restaurantId, target.dataset.itemId);
+      if (action === "inc-cart") updateCartQuantity(Number(target.dataset.index), 1);
+      if (action === "dec-cart") updateCartQuantity(Number(target.dataset.index), -1);
+      if (action === "reorder") reorder(target.dataset.orderId);
+      if (action === "toggle-review") {
+        const form = document.querySelector(`[data-review-form="${CSS.escape(target.dataset.orderId)}"]`);
+        if (form) form.classList.toggle("hidden");
+      }
+    });
+
+    document.addEventListener("submit", async (event) => {
+      const form = event.target;
+      if (form.matches(".review-form")) {
+        event.preventDefault();
+        try {
+          await submitReview(form);
+        } catch (error) {
+          showToast(error.message || "Review failed.");
+        }
+      }
+    });
+
+    $("#foodSearch").addEventListener("input", (event) => {
+      state.searchTerm = event.target.value.trim().toLowerCase();
+      renderRestaurants();
+      renderMenu();
+    });
+
+    $("#clearRestaurantBtn").addEventListener("click", () => {
+      state.selectedRestaurantId = "";
+      state.searchTerm = "";
+      $("#foodSearch").value = "";
+      renderAll();
+    });
+
+    $("#headerCartBtn").addEventListener("click", () => activateTab("cart"));
+    $("#checkoutForm").addEventListener("submit", (event) => {
+      placeOrder(event).catch((error) => showToast(error.message || "Order failed."));
+    });
+    $("#profileForm").addEventListener("submit", (event) => {
+      saveProfile(event).catch((error) => showToast(error.message || "Profile update failed."));
+    });
+    $("#signOutBtn").addEventListener("click", async () => {
+      if (auth) await signOut(auth);
+    });
+
+    initFirebase();
+    renderAll();
+  </script>
+</body>
+</html>
